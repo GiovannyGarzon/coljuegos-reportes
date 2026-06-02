@@ -1,0 +1,87 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Auditorias - Portal Coljuegos</title>
+    <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+</head>
+<body>
+
+<div class="header">
+    <img src="{% static 'img/spot.png' %}" class="logo">
+    <img src="{% static 'img/high.png' %}" class="logo">
+</div>
+
+<div class="dashboard">
+<h1>Consulta de Auditoría</h1>
+
+<form method="get">
+
+    <label>Operador:</label>
+    <select name="operador" required>
+        <option value="">Seleccione un operador</option>
+
+        <option value="SPOTGAMING"
+            {% if operador == "SPOTGAMING" %}selected{% endif %}>
+            SPOTGAMING
+        </option>
+
+        <option value="IES"
+            {% if operador == "IES" %}selected{% endif %}>
+            IES
+        </option>
+    </select>
+
+    <label>Fecha inicio:</label>
+    <input type="date"
+           name="fecha_inicio"
+           value="{{ fecha_inicio|default:'' }}">
+
+    <label>Fecha fin:</label>
+    <input type="date"
+           name="fecha_fin"
+           value="{{ fecha_fin|default:'' }}">
+
+    <button type="submit">Consultar</button>
+
+</form>
+
+<br>
+
+<table border="1" width="100%">
+    <thead>
+        <tr>
+            <th>Tipo</th>
+            <th>Llave Registro</th>
+            <th>Estado</th>
+            <th>Mensaje</th>
+            <th>Fecha Proceso</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for r in registros %}
+        <tr>
+            <td>{{ r.TipoRegistro }}</td>
+            <td>{{ r.LlaveRegistro }}</td>
+            <td>{{ r.EstadoProceso }}</td>
+            <td>{{ r.Mensaje }}</td>
+            <td>{{ r.FechaProceso }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">
+                Seleccione un operador y presione Consultar.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+
+<a href="{% url 'home' %}">Volver</a>
+
+</body>
+</html>

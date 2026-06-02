@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal Coljuegos</title>
+    <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+</head>
+<body>
+
+<div class="header">
+    <img src="{% static 'img/spot.png' %}" class="logo">
+    <img src="{% static 'img/highlight.png' %}" class="logo">
+</div>
+
+<div class="dashboard">
+    <h1>Portal de Consulta Regulatoria ACDV</h1>
+    <p>Bienvenido, {{ request.user.username }}</p>
+
+    <div class="menu-grid">
+        <a href="{% url 'ventas' %}" class="menu-card">Ventas</a>
+        <a href="{% url 'pagos' %}" class="menu-card">Pagos</a>
+        <a href="{% url 'anulaciones' %}" class="menu-card">Anulaciones</a>
+        <a href="{% url 'auditorias' %}" class="menu-card">Auditorías</a>
+        <a href="{% url 'establecimientos' %}" class="menu-card">Establecimientos</a>
+        <a href="{% url 'tdv' %}" class="menu-card">TDV</a>
+    </div>
+
+    <br>
+    <a href="{% url 'logout' %}">Cerrar sesión</a>
+</div>
+
+</body>
+</html>

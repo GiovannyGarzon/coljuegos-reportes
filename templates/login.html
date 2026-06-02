@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal Coljuegos</title>
+    <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+</head>
+<body>
+
+<div class="header">
+    <img src="{% static 'img/spot.png' %}" class="logo">
+    <img src="{% static 'img/highlight.png' %}" class="logo">
+</div>
+
+<div class="card-login">
+    <h2>Portal de Consulta Regulatoria</h2>
+    <p>ACDV - Coljuegos</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Ingresar</button>
+    </form>
+</div>
+
+</body>
+</html>

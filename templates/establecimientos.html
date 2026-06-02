@@ -1,0 +1,72 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Establecimientos - Portal Coljuegos</title>
+    <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+</head>
+<body>
+
+<div class="header">
+    <img src="{% static 'img/spot.png' %}" class="logo">
+    <img src="{% static 'img/high.png' %}" class="logo">
+</div>
+
+<div class="dashboard">
+    <h1>Consulta de Establecimientos</h1>
+
+    <form method="get">
+        <label>Operador:</label>
+        <select name="operador" required>
+            <option value="">Seleccione un operador</option>
+
+            <option value="SPOTGAMING"
+                {% if operador == "SPOTGAMING" %}selected{% endif %}>
+                SPOTGAMING
+            </option>
+
+            <option value="IES"
+                {% if operador == "IES" %}selected{% endif %}>
+                IES
+            </option>
+        </select>
+
+        <button type="submit">Consultar</button>
+    </form>
+
+    <br>
+
+    <table border="1" width="100%">
+        <thead>
+            <tr>
+                <th>Código Establecimiento</th>
+                <th>TDV Referencia</th>
+                <th>Cantidad Ventas</th>
+                <th>Última Venta</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in registros %}
+            <tr>
+                <td>{{ r.CodigoEstablecimiento }}</td>
+                <td>{{ r.IdentificadorTDV }}</td>
+                <td>{{ r.CantidadVentas }}</td>
+                <td>{{ r.UltimaVenta }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">
+                    Seleccione un operador y presione Consultar.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="{% url 'home' %}">Volver</a>
+</div>
+
+</body>
+</html>
